@@ -1,24 +1,19 @@
-# Scam Message Detector 📩
+# Scam Message Detector - Machine Learning Project
 
 ## Project Overview
 
-The **Scam Message Detector** is a Machine Learning project developed as part of the **Ascent Labs Internship – Task 4**.
+The Scam Message Detector is a Machine Learning project developed as part of the Ascent Labs Internship. It identifies whether a text message is **Safe** or **Scam** using Natural Language Processing (NLP) and the Multinomial Naive Bayes classification algorithm.
 
-The project aims to identify suspicious SMS messages and classify them into two categories:
-
-- **Scam:** Messages that may contain fraudulent or suspicious content.
-- **Legitimate:** Normal and genuine messages.
-
-The system uses Natural Language Processing (NLP) techniques and Machine Learning to analyse text messages and predict their categories.
+The model analyzes message text, extracts important features using TF-IDF Vectorization, and predicts the message category.
 
 ## Objectives
 
-- Load and analyse an SMS dataset.
-- Perform text preprocessing and data cleaning.
-- Convert text messages into numerical features using TF-IDF.
-- Train a Machine Learning classification model.
-- Evaluate model performance.
-- Predict whether newly entered messages are scam or legitimate.
+- Detect scam messages using Machine Learning.
+- Classify messages into Safe and Scam categories.
+- Apply text preprocessing techniques.
+- Convert text into numerical features using TF-IDF.
+- Train and evaluate a classification model.
+- Predict whether newly entered messages are safe or fraudulent.
 
 ## Technologies Used
 
@@ -31,153 +26,125 @@ The system uses Natural Language Processing (NLP) techniques and Machine Learnin
 - Joblib
 - Natural Language Processing (NLP)
 
+## Dataset Information
+
+**Dataset:** `scam_messages.csv`
+
+The dataset contains 6,065 records with the following columns:
+
+| Column | Description |
+|---|---|
+| message_id | Unique message identifier |
+| text | Message content |
+| label | Message category |
+
+**Classification Labels:**
+- `safe` – Legitimate messages.
+- `scam` – Suspicious or fraudulent messages.
+
+## Project Workflow
+
+1. Load the dataset using Pandas.
+2. Select the required columns.
+3. Handle missing values and duplicate messages.
+4. Convert labels into numerical values.
+5. Clean and preprocess message text.
+6. Split the dataset into training and testing sets.
+7. Apply TF-IDF Vectorization.
+8. Train the Multinomial Naive Bayes model.
+9. Evaluate model performance.
+10. Predict new messages.
+11. Save the trained model and vectorizer using Joblib.
+
 ## Machine Learning Algorithm
 
 **Multinomial Naive Bayes**
 
-The project uses Multinomial Naive Bayes for text classification because it works well with word-based numerical features.
+Multinomial Naive Bayes is a supervised Machine Learning algorithm commonly used for text classification tasks. It learns patterns from labelled messages and predicts whether a new message belongs to the Safe or Scam category.
 
-### TF-IDF Vectorization
+**Feature Extraction:** TF-IDF Vectorization
 
-TF-IDF (Term Frequency–Inverse Document Frequency) converts text messages into numerical representations that the Machine Learning model can process.
-
-## Dataset
-
-**SMS Spam Collection Dataset**
-
-The dataset contains SMS messages labelled as:
-
-- `ham` – Legitimate messages
-- `spam` – Spam messages
-
-Dataset source: [Kaggle – SMS Spam Collection Dataset](https://www.kaggle.com/datasets/uciml/sms-spam-collection-dataset)
-
-## Project Structure
-
-```text
-Scam-Message-Detector/
-│
-├── spam.csv
-├── Task4.py
-├── scam_model.pkl
-├── vectorizer.pkl
-└── README.md
-```
-
-## Installation and Setup
-
-### 1. Clone the repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### 2. Navigate to the project directory
-
-```bash
-cd Scam-Message-Detector
-```
-
-### 3. Install required libraries
-
-```bash
-pip install pandas numpy scikit-learn matplotlib seaborn joblib
-```
-
-### 4. Download the dataset
-
-Download the SMS Spam Collection dataset from Kaggle and place `spam.csv` in the project folder.
-
-### 5. Run the project
-
-```bash
-python Task4.py
-```
-
-## Model Workflow
-
-1. Dataset Loading
-2. Data Cleaning
-3. Text Preprocessing
-4. TF-IDF Feature Extraction
-5. Train-Test Split (80:20)
-6. Multinomial Naive Bayes Model Training
-7. Model Evaluation
-8. Confusion Matrix Visualization
-9. Custom SMS Message Prediction
-10. Model Saving using Joblib
-
-## Evaluation Metrics
+## Model Evaluation
 
 The model is evaluated using:
 
-- Accuracy
+- Accuracy Score
 - Precision
 - Recall
 - F1-Score
 - Confusion Matrix
 
-Actual performance metrics are displayed when the program runs.
+A confusion matrix is also generated using Seaborn to visualize the classification results.
 
-## Sample Prediction
+## Installation and Setup
 
-**Input:**
+### 1. Clone the Repository
 
-```text
-Congratulations! You have won a lottery.
-Click the link to claim your prize.
+```bash
+git clone https://github.com/Satyam24005/Ascentlabs-Task4-Spam-Message-Detector.git
 ```
 
-**Expected Output:**
+### 2. Navigate to the Project Folder
 
-```text
-Prediction: SCAM MESSAGE
+```bash
+cd Ascentlabs-Task4-Spam-Message-Detector
 ```
 
-**Another Example:**
+### 3. Install Required Libraries
 
-```text
-Hello, your appointment is confirmed for tomorrow.
+```bash
+pip install pandas numpy matplotlib seaborn scikit-learn joblib
 ```
 
-**Expected Output:**
+### 4. Run the Python Program
 
-```text
-Prediction: LEGITIMATE MESSAGE
+```bash
+python Task4.py
 ```
 
-*Note: These are illustrative examples. Actual predictions depend on the trained model.*
+## Project Structure
+
+```text
+Ascentlabs-Task4-Spam-Message-Detector/
+│
+├── Task4.py
+├── scam_messages.csv
+├── scam_model.pkl
+├── vectorizer.pkl
+└── README.md
+```
+
+The `.pkl` files are generated after training the model.
+
+## Sample Predictions
+
+| Message | Prediction |
+|---|---|
+| Hey, how are you doing? | Safe |
+| Congratulations! You won a cash prize. Claim now! | Scam |
+| Your account will be blocked. Click this link immediately. | Scam |
+| I will call you later. | Safe |
+
+*Predictions are illustrative and depend on the trained model.*
 
 ## Key Features
 
-- Automated SMS message classification.
+- Automated scam message detection.
 - Text preprocessing and feature extraction.
-- Machine Learning-based prediction.
-- Model performance evaluation.
-- Interactive command-line message testing.
-- Saved model and vectorizer for reuse.
+- Machine Learning-based classification.
+- Interactive message prediction through the terminal.
+- Model saving for future use.
 
-## Skills Gained
+## Learning Outcomes
 
-- Python Programming
-- Data Cleaning and Preprocessing
-- Natural Language Processing
-- TF-IDF Vectorization
-- Machine Learning Classification
-- Model Evaluation
-- Text Classification
+Through this project, I learned about:
 
-## Future Improvements
-
-- Develop an interactive web application using Flask.
-- Add an attractive user interface.
-- Support email message detection.
-- Improve classification performance.
-- Add message history and prediction visualization.
-
-## Disclaimer
-
-This project is developed for educational purposes. Predictions are based on patterns learned from the training dataset and do not guarantee that a message is safe or fraudulent.
+- Natural Language Processing.
+- Text preprocessing.
+- TF-IDF feature extraction.
+- Naive Bayes classification.
+- Model evaluation and performance analysis.
+- Saving and reusing Machine Learning models.
 
 ## Author
 
